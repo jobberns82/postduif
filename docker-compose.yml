@@ -13,9 +13,8 @@ services:
     volumes:
       - ${APPDATA}/postduif:/app
     ports:
-      - "5600:5600"
+      - "5601:5600"
     environment:
       - PORT=5600
-      # pincode voor de hele app (4 tot 8 cijfers); pas deze aan voor je hem gebruikt
-      - PIN=0000
+      # pincode voor de hele app: voeg hier een regel PIN=... toe (4 tot 8 cijfers); zonder deze regel is de app open
     restart: unless-stopped
