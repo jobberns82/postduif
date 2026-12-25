@@ -1,0 +1,21 @@
+services:
+  postduif:
+    image: node:22-alpine
+    container_name: postduif
+    working_dir: /app
+    # haalt bij elke start de nieuwste versie uit GitHub; bijwerken = de container herstarten
+    command: >
+      sh -c "apk add --no-cache git &&
+      (git rev-parse --git-dir >/dev/null 2>&1 || (git init -q && git remote add origin https://github.com/jobberns82/postduif)) &&
+      git fetch --depth 1 origin main &&
+      git reset --hard origin/main &&
+      node server.js"
+    volumes:
+      - ${APPDATA}/postduif:/app
+    ports:
+      - "5600:5600"
+    environment:
+      - PORT=5600
+      # pincode voor de hele app (4 tot 8 cijfers); pas deze aan voor je hem gebruikt
+      - PIN=0000
+    restart: unless-stopped
