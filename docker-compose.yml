@@ -6,6 +6,7 @@ services:
     # haalt bij elke start de nieuwste versie uit GitHub; bijwerken = de container herstarten
     command: >
       sh -c "apk add --no-cache git &&
+      git config --global --add safe.directory /app &&
       (git rev-parse --git-dir >/dev/null 2>&1 || (git init -q && git remote add origin https://github.com/jobberns82/postduif)) &&
       git fetch --depth 1 origin main &&
       git reset --hard origin/main &&
